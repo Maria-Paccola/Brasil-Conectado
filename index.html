@@ -1,0 +1,240 @@
+<!--
+Projeto: Brasil Desconectado (Jogo Educacional)
+Como usar:
+1. Crie uma pasta
+2. Salve este arquivo como index.html
+3. Abra no navegador
+4. Para GitHub: suba o arquivo e ative GitHub Pages
+-->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Brasil Desconectado</title>
+<style>
+body { font-family: Arial; background: linear-gradient(#1e3c72, #2a5298); color:white; text-align:center; }
+.container { margin:40px auto; width:80%; }
+.card { background:white; color:black; padding:20px; border-radius:12px; margin-top:20px; }
+button { padding:12px 20px; margin:10px; border:none; border-radius:8px; cursor:pointer; }
+.correct { background:#4CAF50; color:white; }
+.wrong { background:#f44336; color:white; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🌎 Brasil Desconectado</h1>
+<p>Resolva desafios de comunicação no Brasil</p>
+
+<div class="card">
+<h2 id="question">Clique em começar</h2>
+<div id="options"></div>
+<p id="feedback"></p>
+</div>
+
+<button onclick="startGame()">▶️ Começar</button>
+<button onclick="nextQuestion()">➡️ Próximo</button>
+</div>
+
+<script>
+
+const perguntas = [
+{
+q:"Cidade sem internet, mas com energia. O que usar?",
+op:["Rádio","TV","Internet","Carta"],
+correta:["Rádio","TV"]
+},
+{
+q:"Comunidade isolada na Amazônia. Melhor solução?",
+op:["Internet","Rádio","Satélite","TV"],
+correta:["Rádio","Satélite"]
+},
+{
+q:"Internet caiu no país inteiro. O que fazer?",
+op:["Rádio","TV","Satélite","Nada"],
+correta:["Rádio","TV","Satélite"]
+},
+{
+q:"Fake news se espalhando. Solução?",
+op:["Verificar fontes","Compartilhar","Ignorar","Nada"],
+correta:["Verificar fontes"]
+},
+{
+q:"Área rural sem tecnologia. Melhor opção?",
+op:["Internet","Rádio","TV","App"],
+correta:["Rádio"]
+}
+];
+
+let atual = 0;
+let pontuacao = 0;
+
+function startGame(){
+atual = 0;
+pontuacao = 0;
+showQuestion();
+}
+
+function showQuestion(){
+const p = perguntas[atual];
+document.getElementById("question").innerText = p.q;
+
+const opDiv = document.getElementById("options");
+opDiv.innerHTML = "";
+
+p.op.forEach(op => {
+const btn = document.createElement("button");
+btn.innerText = op;
+btn.onclick = () => checkAnswer(op);
+opDiv.appendChild(btn);
+});
+
+}
+
+function checkAnswer(resposta){
+const correta = perguntas[atual].correta;
+
+if(correta.includes(resposta)){
+pontuacao++;
+document.getElementById("feedback").innerText = "✅ Boa escolha!";
+}else{
+document.getElementById("feedback").innerText = "❌ Tente novamente";
+}
+}
+
+function nextQuestion(){
+atual++;
+if(atual >= perguntas.length){
+document.getElementById("question").innerText = "Fim do jogo! Pontuação: "+pontuacao;
+document.getElementById("options").innerHTML = "";
+return;
+}
+showQuestion();
+document.getElementById("feedback").innerText = "";
+}
+
+</script>
+
+</body>
+</html>
+<!--
+Projeto: Brasil Desconectado (Jogo Educacional)
+Como usar:
+1. Crie uma pasta
+2. Salve este arquivo como index.html
+3. Abra no navegador
+4. Para GitHub: suba o arquivo e ative GitHub Pages
+-->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Brasil Desconectado</title>
+<style>
+body { font-family: Arial; background: linear-gradient(#1e3c72, #2a5298); color:white; text-align:center; }
+.container { margin:40px auto; width:80%; }
+.card { background:white; color:black; padding:20px; border-radius:12px; margin-top:20px; }
+button { padding:12px 20px; margin:10px; border:none; border-radius:8px; cursor:pointer; }
+.correct { background:#4CAF50; color:white; }
+.wrong { background:#f44336; color:white; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🌎 Brasil Desconectado</h1>
+<p>Resolva desafios de comunicação no Brasil</p>
+
+<div class="card">
+<h2 id="question">Clique em começar</h2>
+<div id="options"></div>
+<p id="feedback"></p>
+</div>
+
+<button onclick="startGame()">▶️ Começar</button>
+<button onclick="nextQuestion()">➡️ Próximo</button>
+</div>
+
+<script>
+
+const perguntas = [
+{
+q:"Cidade sem internet, mas com energia. O que usar?",
+op:["Rádio","TV","Internet","Carta"],
+correta:["Rádio","TV"]
+},
+{
+q:"Comunidade isolada na Amazônia. Melhor solução?",
+op:["Internet","Rádio","Satélite","TV"],
+correta:["Rádio","Satélite"]
+},
+{
+q:"Internet caiu no país inteiro. O que fazer?",
+op:["Rádio","TV","Satélite","Nada"],
+correta:["Rádio","TV","Satélite"]
+},
+{
+q:"Fake news se espalhando. Solução?",
+op:["Verificar fontes","Compartilhar","Ignorar","Nada"],
+correta:["Verificar fontes"]
+},
+{
+q:"Área rural sem tecnologia. Melhor opção?",
+op:["Internet","Rádio","TV","App"],
+correta:["Rádio"]
+}
+];
+
+let atual = 0;
+let pontuacao = 0;
+
+function startGame(){
+atual = 0;
+pontuacao = 0;
+showQuestion();
+}
+
+function showQuestion(){
+const p = perguntas[atual];
+document.getElementById("question").innerText = p.q;
+
+const opDiv = document.getElementById("options");
+opDiv.innerHTML = "";
+
+p.op.forEach(op => {
+const btn = document.createElement("button");
+btn.innerText = op;
+btn.onclick = () => checkAnswer(op);
+opDiv.appendChild(btn);
+});
+
+}
+
+function checkAnswer(resposta){
+const correta = perguntas[atual].correta;
+
+if(correta.includes(resposta)){
+pontuacao++;
+document.getElementById("feedback").innerText = "✅ Boa escolha!";
+}else{
+document.getElementById("feedback").innerText = "❌ Tente novamente";
+}
+}
+
+function nextQuestion(){
+atual++;
+if(atual >= perguntas.length){
+document.getElementById("question").innerText = "Fim do jogo! Pontuação: "+pontuacao;
+document.getElementById("options").innerHTML = "";
+return;
+}
+showQuestion();
+document.getElementById("feedback").innerText = "";
+}
+
+</script>
+
+</body>
+</html>
